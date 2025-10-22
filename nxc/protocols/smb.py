@@ -2264,7 +2264,6 @@ class smb(connection):
                     ntds_hash = " ".join(ntds_hash.split(" ")[:-1])
                     self.logger.highlight(ntds_hash)
             else:
-                ntds_hash = " ".join(ntds_hash.split(" ")[:-1])
                 self.logger.highlight(ntds_hash)
             if ntds_hash.find("$") == -1:
                 if ntds_hash.find("\\") != -1:
@@ -2312,7 +2311,7 @@ class smb(connection):
             noLMHash=True,
             remoteOps=self.remote_ops,
             useVSSMethod=use_vss_method,
-            justNTLM=True,
+            justNTLM=False,
             pwdLastSet=False,
             resumeSession=None,
             outputFileName=self.output_filename,
